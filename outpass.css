@@ -3,11 +3,12 @@
 html,body{margin:0;width:100%;height:100%;font-family:Roboto,"Arial",sans-serif;background:var(--bg);color:var(--ink)}
 body{overflow:hidden}
 .app{height:100dvh;max-width:100%;margin:auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.header{height:70px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;z-index:3;border-bottom:1px solid #eee}
-.header h1{font-size:20px;margin:0;font-weight:700;text-align:center}
-.back{position:absolute;left:15px;top:22px;border:0;background:none;font-size:26px;line-height:1;color:#111;cursor:pointer}
-.version{position:absolute;right:15px;top:24px;font-size:14px;font-weight:600}
-.student-id{position:absolute;top:44px;border:1px solid #aaa;border-radius:14px;padding:4px 12px;font-size:13px;letter-spacing:0.5px;background:#fff}
+.header{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3;border-bottom:1px solid #eee;padding:0 15px}
+.header h1{font-size:20px;margin:0;font-weight:700}
+.back{border:0;background:none;font-size:28px;line-height:1;color:#111;cursor:pointer;padding:0 8px;margin-right:8px}
+.version{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:600}
+.student-id-badge{display:inline-block;border:1px solid #aaa;border-radius:14px;padding:4px 12px;font-size:13px;letter-spacing:0.5px;background:#fff;white-space:nowrap}
+.header-title{display:flex;align-items:center;gap:10px;flex:1}
 .content{flex:1;overflow-y:auto;padding-bottom:20px;scrollbar-width:none}
 .content::-webkit-scrollbar{display:none}
 .blue-band{height:160px;background:var(--blue);position:absolute;top:70px;left:0;right:0;z-index:0}
@@ -45,7 +46,7 @@ body{overflow:hidden}
 .close{float:right;border:0;background:none;font-size:24px;cursor:pointer;color:#999}
 .notice{text-align:center;padding:40px 15px;color:#777;font-size:16px}
 .bottom{height:70px;background:#f7f7f7;border-top:1px solid #eee;display:flex;align-items:center;justify-content:center;position:relative;z-index:3}
-.nav{display:flex;gap:30px}
+.nav{display:flex;gap:30px;flex:1;justify-content:center}
 .navitem{background:none;border:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-size:14px;color:#999;padding:6px 0}
 .navitem.active{color:var(--blue)}
 .navico{font-size:24px;margin-bottom:3px}
