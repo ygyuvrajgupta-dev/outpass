@@ -100,4 +100,102 @@ function editRequest(i) {
 function save() {
     localStorage.setItem('studentRequests', JSON.stringify(data))
 }
+
+let currentRole = null;
+
+function selectRole(role) {
+    currentRole = role;
+    document.getElementById('welcomePage').style.display = 'none';
+    document.getElementById('mainHeader').style.display = 'flex';
+    document.getElementById('content').style.display = 'block';
+    document.getElementById('footer').style.display = 'flex';
+
+    if (role === 'admin') {
+        document.getElementById('pageTitle').textContent = 'Outpass Approval';
+        document.getElementById('studentIdDisplay').textContent = 'Yuvraj King - Approver';
+        document.getElementById('blueBand').style.display = 'none';
+        showAdminDashboard();
+    } else {
+        document.getElementById('pageTitle').textContent = 'Student Request Service';
+        document.getElementById('studentIdDisplay').textContent = '▣ &nbsp;2501730086';
+        document.getElementById('blueBand').style.display = 'block';
+        show('homePage');
+    }
+}
+
+function showAdminDashboard() {
+    ['homePage', 'gatePage', 'otherPage'].forEach(x => document.getElementById(x).style.display = 'none');
+    document.getElementById('content').innerHTML = `
+        <section class="page" style="padding: 40px 30px;">
+            <div class="section-title" style="color: #171717;">Pending Approvals</div>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-number">${data.length}</div>
+                    <div class="stat-label">Total Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${data.filter(r => r.status && r.status.includes('Pending')).length}</div>
+                    <div class="stat-label">Pending Approval</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${data.filter(r => r.status && r.status.includes('Approved')).length}</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+            </div>
+            <div class="admin-requests">
+                ${data.map((r, i) => `
+                    <article class="request-card admin-card">
+                        <div class="fields">
+                            <div class="field"><label>Student ID</label><b>2501730086</b></div>
+                            <div class="field"><label>From</label><b>${r.from}</b></div>
+                            <div class="field"><label>To</label><b>${r.to}</b></div>
+                            <div class="field full"><label>Purpose</label><b>${r.purpose}</b></div>
+                            <div class="field full"><label>Address</label><b>${r.address}</b></div>
+                            <div class="field full"><label>Contact</label><b>${r.contact}</b></div>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:20px;">
+                            <button class="approve-btn" onclick="approveRequest(${i})">✓ Approve</button>
+                            <button class="reject-btn" onclick="rejectRequest(${i})">✗ Reject</button>
+                        </div>
+                        <div class="field full" style="margin-top:15px;">
+                            <label>Status</label>
+                            <b style="color: ${r.status && r.status.includes('Approved') ? '#4caf50' : r.status && r.status.includes('Pending') ? '#ff9800' : '#999'}">${r.status || 'Pending'}</b>
+                        </div>
+                    </article>
+                `).join('')}
+            </div>
+        </section>
+    `;
+    document.getElementById('content').scrollTop = 0;
+}
+
+function approveRequest(i) {
+    data[i].status = 'Approved by Yuvraj King - Level 1 Warden';
+    save();
+    showAdminDashboard();
+    alert('Request approved successfully!');
+}
+
+function rejectRequest(i) {
+    data[i].status = 'Rejected by Yuvraj King';
+    save();
+    showAdminDashboard();
+    alert('Request rejected.');
+}
+
+function goHome() {
+    if (!currentRole) {
+        document.getElementById('welcomePage').style.display = 'flex';
+        document.getElementById('mainHeader').style.display = 'none';
+        document.getElementById('content').style.display = 'none';
+        document.getElementById('footer').style.display = 'none';
+        return;
+    }
+    if (currentRole === 'admin') {
+        showAdminDashboard();
+    } else {
+        show('homePage');
+    }
+}
+
 render();

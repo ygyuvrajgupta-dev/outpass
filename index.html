@@ -11,11 +11,36 @@
 
 <body>
     <div class="app">
-        <header class="header">
+        <!-- Welcome / Role Selection Screen -->
+        <section class="page welcome-page" id="welcomePage">
+            <div class="welcome-card">
+                <div class="welcome-icon">🎓</div>
+                <h2>Student Request Service</h2>
+                <p class="welcome-subtitle">Choose your role to continue</p>
+                <div class="role-options">
+                    <button class="role-btn role-student" onclick="selectRole('student')">
+                        <span class="role-icon">👨‍🎓</span>
+                        <span class="role-name">Student</span>
+                        <span class="role-desc">Request Gate Pass</span>
+                    </button>
+                    <button class="role-btn role-admin" onclick="selectRole('admin')">
+                        <span class="role-icon">👑</span>
+                        <span class="role-name">Yuvraj King</span>
+                        <span class="role-desc">Approve Outpass</span>
+                    </button>
+                </div>
+                <div class="welcome-footer">
+                    <span>v3.2.6</span> | <span>ID: 2501730086</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main App (hidden until role selected) -->
+        <header class="header" id="mainHeader" style="display:none;">
             <button class="back" onclick="goHome()" aria-label="Back">‹</button>
-            <h1>Student Request Service</h1>
+            <h1 id="pageTitle">Student Request Service</h1>
             <span class="version">3.2.6</span>
-            <div class="student-id">▣ &nbsp;2501730086</div>
+            <div class="student-id" id="studentIdDisplay">▣ &nbsp;2501730086</div>
         </header>
         <div class="blue-band" id="blueBand"></div>
         <main class="content" id="content">
@@ -49,7 +74,7 @@
                 <div class="notice">No requests available</div>
             </section>
         </main>
-        <footer class="bottom">
+        <footer class="bottom" id="footer" style="display:none;">
             <nav class="nav">
                 <button class="navitem active" id="homeNav" onclick="goHome()"><span class="navico">⌂</span><span>Home</span></button>
                 <button class="navitem" onclick="simplePage('Scan QR')"><span class="navico">▦</span><span>Scan QR</span></button>
