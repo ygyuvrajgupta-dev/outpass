@@ -98,6 +98,15 @@
         </div>
     </div>
     <script src="outpass.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"; import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        const firebaseConfig = { apiKey: "AIzaSyCU2ya8jnZXvbeIS6zUqBvCffsXZh4zNaw", authDomain: "outpass-c9fde.firebaseapp.com", projectId: "outpass-c9fde", storageBucket: "outpass-c9fde.firebasestorage.app", messagingSenderId: "300900823751", appId:
+        "1:300900823751:web:1ea724a4ffe76cd79e84e2", measurementId: "G-1YFQ7QTVY6" }; const app = initializeApp(firebaseConfig); const db = getFirestore(app); const requestsRef = collection(db, "outpass_requests"); // Submit a request from the Student
+        view window.submitOutpassRequest = async function (data) { try { await addDoc(requestsRef, { ...data, status: "Pending", createdAt: serverTimestamp() }); alert("Outpass request submitted!"); } catch (err) { console.error("Submit error:", err);
+        alert("Could not submit request. Check console/rules."); } }; // Update status from the Approver view ("Approved" or "Rejected") window.updateRequestStatus = async function (docId, status) { try { await updateDoc(doc(db, "outpass_requests", docId),
+        { status }); } catch (err) { console.error("Update error:", err); alert("Could not update status."); } }; // Listen for live updates across all devices const q = query(requestsRef, orderBy("createdAt", "desc")); onSnapshot(q, (snapshot) => { const
+        requests = snapshot.docs.map((d) => ({ id: d.id, ...d.data() })); if (typeof window.renderOutpassRequests === "function") { window.renderOutpassRequests(requests); } });
+    </script>
 </body>
 
 </html>
