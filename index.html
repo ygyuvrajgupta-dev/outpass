@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>Student Request Service</title>
+    <link rel="stylesheet" href="outpass.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <button class="back" onclick="goHome()" aria-label="Back">‹</button>
+            <h1>Student Request Service</h1>
+            <span class="version">3.2.6</span>
+            <div class="student-id">▣ &nbsp;2501730086</div>
+        </header>
+        <div class="blue-band" id="blueBand"></div>
+        <main class="content" id="content">
+            <section class="page" id="homePage">
+                <div class="section-title">Student Information</div>
+                <div class="profile">
+                    <div class="avatar">👤</div>
+                    <div class="info"><strong>Student Name</strong><span>yuvraj</span><strong>Division</strong><span>SectionE-AIML</span></div>
+                    <div class="info"><strong>Academic Year</strong><span>2026-2027</span><strong>Application</strong><span>KRMU2525837</span></div>
+                </div>
+                <div class="subheading">Request Services</div>
+                <div class="services">
+                    <button class="service" onclick="showGate()"><span class="ico">➜</span><span>Gate/Leave</span></button>
+                    <button class="service" onclick="simplePage('Documents & Certificate')"><span class="ico">▣</span><span>Documents &amp;<br>Certificate</span></button>
+                    <button class="service" onclick="simplePage('Transport/Vehicle')"><span class="ico">▤</span><span>Transport/Vehicle</span></button>
+                    <button class="service" onclick="simplePage('Counselling Request')"><span class="ico">♧</span><span>Counselling Request</span></button>
+                    <button class="service" onclick="simplePage('Apply Id Card')"><span class="ico">▣</span><span>Apply Id Card</span></button>
+                    <button class="service" onclick="simplePage('Edit Id Card')"><span class="ico">▧</span><span>Edit Id Card</span></button>
+                    <button class="service" onclick="simplePage('Apply For Club')"><span class="ico">▰</span><span>Apply For Club</span></button>
+                </div>
+            </section>
+            <section class="page gate-page" id="gatePage" style="display:none">
+                <div class="section-title">Gate Pass Request</div>
+                <div class="request-shell">
+                    <div class="request-toolbar"><span>Request List</span><button class="add" onclick="openModal()">＋ Add</button></div>
+                    <div id="requests"></div>
+                </div>
+            </section>
+            <section class="page" id="otherPage" style="display:none">
+                <div class="section-title" id="otherTitle"></div>
+                <div class="notice">No requests available</div>
+            </section>
+        </main>
+        <footer class="bottom">
+            <nav class="nav">
+                <button class="navitem active" id="homeNav" onclick="goHome()"><span class="navico">⌂</span><span>Home</span></button>
+                <button class="navitem" onclick="simplePage('Scan QR')"><span class="navico">▦</span><span>Scan QR</span></button>
+                <button class="navitem" onclick="simplePage('Notifications')"><span class="navico">♟</span><span>Notifications</span></button>
+            </nav>
+            <button class="scan" onclick="simplePage('Scan QR')" aria-label="Scan QR">⌗</button>
+        </footer>
+        <div class="modal-back" id="modal">
+            <div class="modal">
+                <button class="close" onclick="closeModal()">×</button>
+                <h2>New Gate Pass Request</h2>
+                <label>From</label><input id="from" type="date">
+                <label>To</label><input id="to" type="date">
+                <label>Time</label><input id="time" type="time">
+                <label>Hour Type</label><select id="hour"><option>Off Hour</option><option>On Hour</option></select>
+                <label>Contact</label><input id="contact" value="9555049060" inputmode="tel">
+                <label>Purpose</label><input id="purpose" placeholder="Enter purpose">
+                <label>Address</label><textarea id="address" placeholder="Enter address"></textarea>
+                <button class="submit" onclick="addRequest()">Submit Request</button>
+            </div>
+        </div>
+    </div>
+    <script src="outpass.js"></script>
+</body>
+
+</html>
